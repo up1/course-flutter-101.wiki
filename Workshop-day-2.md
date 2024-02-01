@@ -85,6 +85,30 @@ class LoginWidget extends StatelessWidget {
 
 ## 2. Home Screen
 ```
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({Key? key}) : super(key: key);
+
+  static const routeName = '/home-screen';
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        title: const Text('Home Screen'),
+        centerTitle: true,
+      ),
+      body: const Center(
+        child: Text('Home Screen'),
+      ),
+    );
+  }
+}
 ```
 
 ## 3. Product listing screen
@@ -129,7 +153,7 @@ class ProductListingWidget extends StatelessWidget {
           subtitle: Text('Description of product $index'),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => {
-                context.push('/product/$index'),
+                //Go route to detail page with /product/:id
               }),
     );
   }
@@ -137,7 +161,96 @@ class ProductListingWidget extends StatelessWidget {
 
 ```
 
-## Main screen
+## 4. Product detail screen
+
+product_detail_screen.dart
+```
+class ProductDetailScreen extends StatefulWidget {
+  const ProductDetailScreen({Key? key, required this.productId})
+      : super(key: key);
+
+  final String productId;
+
+  @override
+  State<ProductDetailScreen> createState() => _ProductDetailScreenState();
+}
+
+class _ProductDetailScreenState extends State<ProductDetailScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        title: const Text('Product Detail'),
+        centerTitle: true,
+      ),
+      body: ProductDetailWidget(productId: widget.productId),
+    );
+  }
+}
+
+```
+
+product_detail_widget.dart
+```
+class ProductDetailWidget extends StatelessWidget {
+  const ProductDetailWidget({Key? key, required this.productId})
+      : super(key: key);
+
+  final String productId;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Text('Product Detail $productId'),
+    );
+  }
+}
+```
+
+## 5. Profile screen
+
+profile_screen.dart
+```
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+class ProfileScreen extends StatelessWidget {
+  const ProfileScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        appBar: AppBar(
+          backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+          title: const Text('Profile Screen'),
+          centerTitle: true,
+        ),
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Text('Profile Screen'),
+              const SizedBox(height: 20),
+              ElevatedButton(
+                onPressed: () => {
+                  // Go back to login screen
+                },
+                child: const Text('Log out'),
+              ),
+            ],
+          ),
+        ));
+  }
+}
+```
+
+## 6. Main screen :: Main layout of app
+* Home screen
+* Product listing screen
+* Profile screen
+
+main_screen.dart
 ```
 class MainScreen extends StatefulWidget {
   const MainScreen({Key? key}) : super(key: key);
@@ -186,29 +299,10 @@ class _MainScreenState extends State<MainScreen> {
 }
 ```
 
-
-## Home screen
-```
-```
-
-
-## Product listing screen
-```
-```
-
-## Product detail screen
-```
-```
-
-## User screen
-```
-```
-
-
-## Working with Router
+## 7. Working with Router
 * go_route
 
-### 1. Initial route
+### 7.1 Initial route
 ```
 final GoRouter _router = GoRouter(
   routes: <RouteBase>[
@@ -250,7 +344,7 @@ final GoRouter _router = GoRouter(
 );
 ```
 
-### 2. Add router to main context of app
+### 7.2 Add router to main context of app
 ```
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -264,7 +358,7 @@ class MyApp extends StatelessWidget {
 }
 ```
 
-### 3. Use go route from widget
+### 7.3 Use go route from widget
 ```
 // Replace current screen with new screen (can't go back)
 context.replace('home'),
