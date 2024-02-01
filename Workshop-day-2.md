@@ -300,7 +300,7 @@ class _MainScreenState extends State<MainScreen> {
 ```
 
 ## 7. Working with Router
-* go_route
+* [go_router](https://pub.dev/packages/go_router)
 
 ### 7.1 Initial route
 ```
