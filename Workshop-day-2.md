@@ -367,3 +367,73 @@ context.replace('home'),
 context.push('/product/$index'),
 
 ```
+
+## 8. Workshop with Login Screen
+* Inputs validations
+* Store login status
+
+### 8.1 Inputs validations
+* Using form
+* Change from Stateless to Stateful
+
+login_widget.dart
+```
+class LoginWidget extends StatefulWidget {
+  const LoginWidget({super.key});
+
+  @override
+  State<StatefulWidget> createState() => _LoginWidgetState();
+}
+
+class _LoginWidgetState extends State<LoginWidget> {
+   
+  // Create Global key
+  final _formLoginKey = GlobalKey<FormState>();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Form(
+          key: _formLoginKey,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              TextFormField(
+                // Add validator
+                validator: (value) => value!.isEmpty ? 'Enter username' : null,
+                decoration: const InputDecoration(
+                  labelText: 'Username',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 16.0),
+              TextFormField(
+                // Add validator
+                validator: (value) => value!.isEmpty ? 'Enter password' : null,
+                decoration: const InputDecoration(
+                  labelText: 'Password',
+                  border: OutlineInputBorder(),
+                ),
+                obscureText: true,
+              ),
+              const SizedBox(height: 16.0),
+              ElevatedButton(
+                onPressed: () => {
+                  
+                  // Check state of validators
+                  if (_formLoginKey.currentState!.validate())
+                    {
+                      context.replace('/main'),
+                    }
+                },
+                child: const Text('Login'),
+              ),
+            ],
+          )),
+    );
+  }
+}
+```
+
+
