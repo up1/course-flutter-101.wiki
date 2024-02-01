@@ -1,7 +1,91 @@
 # Workshop day 2
 
 ## Login screen
+
+login_screen.dart
 ```
+
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  bool _passwordVisible = false;
+
+  @override
+  void initState() {
+    _passwordVisible = false;
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        appBar: AppBar(
+          backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+          title: const Text('Login'),
+          centerTitle: true,
+        ),
+        body: LoginWidget(
+          passwordVisible: _passwordVisible,
+          onPasswordVisibilityToggle: () {
+            setState(() {
+              _passwordVisible = !_passwordVisible;
+            });
+          },
+        ));
+  }
+}
+```
+
+login_widget.dart
+```
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+class LoginWidget extends StatelessWidget {
+  const LoginWidget(
+      {super.key,
+      required Null Function() onPasswordVisibilityToggle,
+      required bool passwordVisible});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          TextFormField(
+            decoration: const InputDecoration(
+              labelText: 'Username',
+              border: OutlineInputBorder(),
+            ),
+          ),
+          const SizedBox(height: 16.0),
+          TextFormField(
+            decoration: const InputDecoration(
+              labelText: 'Password',
+              border: OutlineInputBorder(),
+            ),
+            obscureText: true,
+          ),
+          const SizedBox(height: 16.0),
+          ElevatedButton(
+            onPressed: () => {
+              // Use go route to home page
+            },
+            child: const Text('Login'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 ```
 
 ## Main screen
