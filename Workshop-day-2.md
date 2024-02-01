@@ -1,5 +1,31 @@
 # Workshop day 2
 
+## Login screen
+```
+```
+
+## Main screen
+```
+```
+
+
+## Home screen
+```
+```
+
+
+## Product listing screen
+```
+```
+
+## Product detail screen
+```
+```
+
+## User screen
+```
+```
+
 
 ## Working with Router
 * go_route
@@ -35,8 +61,9 @@ final GoRouter _router = GoRouter(
         GoRoute(
           path: 'product/:id',
           builder: (BuildContext context, GoRouterState state) {
-            final id = state.pathParameters['id']!.toString();
-            return const ProductDetailScreen(productId: '1');
+            // get value from path or query string
+            var id = state.pathParameters['id'] ?? '';
+            return ProductDetailScreen(productId: id);
           },
         ),
       ],
