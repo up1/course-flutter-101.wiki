@@ -1,10 +1,9 @@
 # Workshop day 2
 
-## Login screen
+## 1. Login screen
 
 login_screen.dart
 ```
-
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -43,9 +42,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
 login_widget.dart
 ```
-import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-
 class LoginWidget extends StatelessWidget {
   const LoginWidget(
       {super.key,
@@ -82,6 +78,59 @@ class LoginWidget extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+```
+
+## 2. Home Screen
+```
+```
+
+## 3. Product listing screen
+
+product_listing_screen.dart
+```
+class ProductListingScreen extends StatefulWidget {
+  const ProductListingScreen({Key? key}) : super(key: key);
+
+  @override
+  State<ProductListingScreen> createState() => _ProductListingScreenState();
+}
+
+class _ProductListingScreenState extends State<ProductListingScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        title: const Text('Product Listing'),
+        centerTitle: true,
+      ),
+      body: const ProductListingWidget(),
+    );
+  }
+}
+
+```
+
+product_listing_widget.dart
+```
+class ProductListingWidget extends StatelessWidget {
+  const ProductListingWidget({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      itemCount: 10,
+      itemBuilder: (BuildContext context, int index) => ListTile(
+          leading: const FlutterLogo(),
+          title: Text('Product $index'),
+          subtitle: Text('Description of product $index'),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => {
+                context.push('/product/$index'),
+              }),
     );
   }
 }
