@@ -44,3 +44,17 @@ final GoRouter _router = GoRouter(
   ],
 );
 ```
+
+### 2. Add router to main context of app
+```
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp.router(
+      routerConfig: _router,
+    );
+  }
+}
+```
