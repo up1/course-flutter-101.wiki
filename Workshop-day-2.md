@@ -58,3 +58,13 @@ class MyApp extends StatelessWidget {
   }
 }
 ```
+
+### 3. Use go route from widget
+```
+// Replace current screen with new screen (can't go back)
+context.replace('home'),
+
+// Call with parameter and add current page to `back stack` (can go back)
+context.push('/product/$index'),
+
+```
