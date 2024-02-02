@@ -155,4 +155,14 @@ ElevatedButton(
         : const Text('Login'),
   ),
 )
-````
+```
+
+### 1.5 Show data from state in Profile screen
+
+profile_screen.dart
+```
+UserController userController = Get.put(UserController());
+
+
+Obx(() => Text('Profile Screen with user =${userController.user.value.username}')),
+```
