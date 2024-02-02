@@ -442,7 +442,19 @@ class _LoginWidgetState extends State<LoginWidget> {
 - Database
 - External APIs
 
+Working with shared preference
 ```
+// Store user login status in shared preference
+SharedPreferences.getInstance().then((prefs) {
+  prefs.setBool('isLogin', true);
+}),
+
+// Remove user login status from shared preference
+SharedPreferences.getInstance().then((prefs) {
+  prefs.remove('isLogin');
+}),
 ```
+
+
 
 
