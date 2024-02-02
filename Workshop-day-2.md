@@ -451,13 +451,13 @@ usernameController.text
 
 ```
 
-### 8.3 Store login status
+## 9. Store login status
 - [Shared preferences](https://pub.dev/packages/shared_preferences)
 - [Secure storage](https://pub.dev/packages/flutter_secure_storage)
 - Database
 - External APIs
 
-Working with shared preference
+### 9.1 Working with shared preference
 ```
 // Store user login status in shared preference
 SharedPreferences.getInstance().then((prefs) {
@@ -468,6 +468,86 @@ SharedPreferences.getInstance().then((prefs) {
 SharedPreferences.getInstance().then((prefs) {
   prefs.remove('isLogin');
 }),
+```
+
+### 9.2 Create App Service to manage state of user/app
+
+app_service.dart
+```
+import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class AppService extends ChangeNotifier {
+  bool isLogged = false;
+
+  // Singleton class
+  AppService._();
+  static final AppService instance = AppService._();
+  final navigatorKey = GlobalKey<NavigatorState>();
+  BuildContext get context => navigatorKey.currentContext!;
+
+  void checkLoggedIn() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    bool result = ((prefs.getBool('isLogin') ?? false));
+    isLogged = result;
+    notifyListeners();
+  }
+
+  void removeLogin() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.remove('isLogin');
+    isLogged = false;
+    notifyListeners();
+  }
+
+  void saveLogin() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    prefs.setBool('isLogin', true);
+    isLogged = true;
+    notifyListeners();
+  }
+}
+```
+
+### 9.3 Try to edit Router
+```
+final GoRouter _router = GoRouter(
+  redirect: _redirect,
+  refreshListenable: AppService.instance,
+  navigatorKey: AppService.instance.navigatorKey,
+  routes: <RouteBase>[
+    ...
+    ),
+  ],
+);
+```
+
+### 9.4 Create _redirect function to manage state of app's 
+```
+String? _redirect(BuildContext context, GoRouterState state) {
+  final isLoggedIn = AppService.instance.isLogged;
+
+  if (!isLoggedIn) {
+    return '/';
+  } else if (isLoggedIn) {
+    return '/main';
+  }
+  return null;
+}
+```
+
+### 9.5 Create data when login success
+```
+saveLogin(String username) async {
+    AppService.instance.saveLogin();
+}
+```
+
+### 9.5 Remove data when logout
+```
+removeLogin() async {
+  AppService.instance.removeLogin();
+}
 ```
 
 
