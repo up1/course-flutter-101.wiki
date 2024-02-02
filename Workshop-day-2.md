@@ -436,4 +436,13 @@ class _LoginWidgetState extends State<LoginWidget> {
 }
 ```
 
+### 8.2 Store login status
+- [Shared preferences](https://pub.dev/packages/shared_preferences)
+- [Secure storage](https://pub.dev/packages/flutter_secure_storage)
+- Database
+- External APIs
+
+```
+```
+
 
