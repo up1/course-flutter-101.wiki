@@ -433,7 +433,25 @@ class _LoginWidgetState extends State<LoginWidget> {
 }
 ```
 
-### 8.2 Store login status
+### 8.2 Get data from textfields
+```
+// Create controller
+class _LoginWidgetState extends State<LoginWidget> {
+  final _formLoginKey = GlobalKey<FormState>();
+  final usernameController = TextEditingController();
+  final passwordController = TextEditingController();
+
+// Set controller
+TextFormField(
+   controller: usernameController,
+)
+
+// Get value
+usernameController.text
+
+```
+
+### 8.3 Store login status
 - [Shared preferences](https://pub.dev/packages/shared_preferences)
 - [Secure storage](https://pub.dev/packages/flutter_secure_storage)
 - Database
