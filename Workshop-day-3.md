@@ -174,7 +174,7 @@ Obx(() => Text('Profile Screen with user =${userController.user.value.username}'
 * Load image from network
   * [Use Cached network image](https://pub.dev/packages/cached_network_image)
 
-product.dart
+**product.dart**
 ```
 class Product {
   final String name;
@@ -190,7 +190,7 @@ class Product {
 }
 ```
 
-product_listing_screen.dart
+**product_listing_screen.dart**
 ```
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -315,7 +315,7 @@ class ProductListingScreenState extends State<ProductListingScreen> {
 }
 ```
 
-product_detail_screen.dart
+**product_detail_screen.dart**
 ```
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -419,6 +419,23 @@ class ProductDetailScreenState extends State<ProductDetailScreen> {
   }
 }
 ```
+
+
+**Manage Error with cached image**
+```
+CachedNetworkImage(
+  imageUrl: product.imageUrl,
+  width: 150,
+  height: 110,
+  fit: BoxFit.cover,
+  placeholder: (context, url) =>
+      const CircularProgressIndicator(),
+  errorWidget: (context, url, error) =>
+      const Icon(Icons.error),
+)
+```
+
+
 ## 3. Workshop to get data from [REST API](https://dummyjson.com/docs/products)
 * List of products
   * https://dummyjson.com/products
