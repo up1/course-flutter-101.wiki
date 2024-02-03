@@ -132,7 +132,7 @@ class UserController extends GetxController {
 * Show loading
 * TODO :: error message !!
 
-````
+```
 UserController userController = Get.put(UserController());
 
 
