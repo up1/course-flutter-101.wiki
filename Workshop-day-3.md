@@ -498,6 +498,8 @@ class Product {
 ```
 
 ### 4.2 Create a DatabaseService class to handle database operations
+
+database_service.dart
 ```
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
@@ -534,6 +536,9 @@ class DatabaseService {
 ```
 
 ### 4.3 Create a ProductController class to manage state with GetX
+
+
+product_controller.dart
 ```
 import 'package:get/get.dart';
 
