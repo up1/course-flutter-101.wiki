@@ -195,14 +195,14 @@ product_listing_screen.dart
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
-class ProductListingPage extends StatefulWidget {
-  const ProductListingPage({super.key});
+class ProductListingScreen extends StatefulWidget {
+  const ProductListingScreen({super.key});
 
   @override
-  ProductListingPageState createState() => ProductListingPageState();
+  State<ProductListingScreen> createState() => ProductListingScreenState();
 }
 
-class ProductListingPageState extends State<ProductListingPage> {
+class ProductListingScreenState extends State<ProductListingScreen> {
   List<Product> products = [
     Product(
         name: "Prod name 01",
@@ -320,16 +320,16 @@ product_detail_screen.dart
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
-class ProductDetailPage extends StatefulWidget {
-  const ProductDetailPage({Key? key, required this.product}) : super(key: key);
+class ProductDetailScreen extends StatefulWidget {
+  const ProductDetailScreen({Key? key, required this.product}) : super(key: key);
 
   final Product product;
 
   @override
-  State<ProductDetailPage> createState() => ProductDetailPageState();
+  State<ProductDetailScreen> createState() => ProductDetailScreenState();
 }
 
-class ProductDetailPageState extends State<ProductDetailPage> {
+class ProductDetailScreenState extends State<ProductDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
