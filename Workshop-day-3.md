@@ -94,9 +94,6 @@ user_controller.dart
 ```
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hello/models/user.dart';
-import 'package:hello/services/app_service.dart';
-import 'package:hello/services/user_service.dart';
 
 class UserController extends GetxController {
   final UserService _userService = UserService();
