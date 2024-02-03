@@ -451,3 +451,4 @@ CachedNetworkImage(
   * https://firebase.google.com/docs/database/flutter/start
 
 ## 5. Localization (L10n)
+* https://docs.flutter.dev/ui/accessibility-and-internationalization/internationalization
