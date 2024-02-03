@@ -166,3 +166,271 @@ UserController userController = Get.put(UserController());
 
 Obx(() => Text('Profile Screen with user =${userController.user.value.username}')),
 ```
+
+## 2. User interface of Product listing and product detail screen
+* Data model
+* Product listing screen
+* Product detail screen
+* Load image from network
+  * [Use Cached network image](https://pub.dev/packages/cached_network_image)
+
+product.dart
+```
+class Product {
+  final String name;
+  final String description;
+  final double price;
+  final String imageUrl;
+
+  Product(
+      {required this.name,
+      required this.description,
+      required this.price,
+      required this.imageUrl});
+}
+```
+
+product_listing_screen.dart
+```
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+
+class ProductListingPage extends StatefulWidget {
+  const ProductListingPage({super.key});
+
+  @override
+  ProductListingPageState createState() => ProductListingPageState();
+}
+
+class ProductListingPageState extends State<ProductListingPage> {
+  List<Product> products = [
+    Product(
+        name: "Prod name 01",
+        description: "Prod desc 01",
+        price: 10.00,
+        imageUrl:
+            'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=764&q=80'),
+    Product(
+        name: "Prod name 02",
+        description: "Prod desc 01",
+        price: 20.00,
+        imageUrl:
+            'https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1624&q=80'),
+    Product(
+        name: "Prod name 03",
+        description: "Prod desc 01",
+        price: 30.00,
+        imageUrl:
+            'https://images.unsplash.com/photo-1604671801908-6f0c6a092c05?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80'),
+    Product(
+        name: "Prod name 04",
+        description: "Prod desc 01",
+        price: 40.00,
+        imageUrl:
+            'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80'),
+  ];
+  List<Product> searchedProducts = [];
+  bool isSearchStarted = false;
+
+  void searchProducts(String query) {
+    searchedProducts = products
+        .where((product) =>
+            product.name.toLowerCase().contains(query.toLowerCase()))
+        .toList();
+    setState(() {
+      isSearchStarted = true;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+          title: const Text('Product Listing'),
+          centerTitle: true,
+          titleTextStyle: const TextStyle(
+            color: Colors.black,
+            fontSize: 30,
+            fontWeight: FontWeight.bold,
+          )),
+      body: Column(
+        children: <Widget>[
+          Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: TextField(
+              onChanged: (value) {
+                searchProducts(value);
+              },
+              decoration: const InputDecoration(
+                labelText: 'Search',
+                suffixIcon: Icon(Icons.search),
+              ),
+            ),
+          ),
+          Expanded(
+            child: GridView.builder(
+              padding: const EdgeInsets.all(16),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: MediaQuery.of(context).size.width > 600 ? 4 : 2,
+                childAspectRatio:
+                    MediaQuery.of(context).size.width > 600 ? 0.8 : 0.9,
+              ),
+              itemCount:
+                  isSearchStarted ? searchedProducts.length : products.length,
+              itemBuilder: (context, index) {
+                Product product =
+                    isSearchStarted ? searchedProducts[index] : products[index];
+                return InkWell(
+                  //margin: const EdgeInsets.all(8),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => ProductDetailPage(
+                        product: products[index],
+                      ),
+                    ),
+                  ),
+                  child: Column(
+                    children: <Widget>[
+                      const Padding(padding: EdgeInsets.all(5)),
+                      CachedNetworkImage(
+                        imageUrl: product.imageUrl,
+                        width: 150,
+                        height: 110,
+                        fit: BoxFit.cover,
+                      ),
+                      Text(product.name),
+                      Text(product.description),
+                      Text('\$${product.price.toStringAsFixed(2)}'),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+```
+
+product_detail_screen.dart
+```
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+
+class ProductDetailPage extends StatefulWidget {
+  const ProductDetailPage({Key? key, required this.product}) : super(key: key);
+
+  final Product product;
+
+  @override
+  State<ProductDetailPage> createState() => ProductDetailPageState();
+}
+
+class ProductDetailPageState extends State<ProductDetailPage> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Product Detail'),
+        centerTitle: true,
+        titleTextStyle: const TextStyle(
+          color: Colors.black,
+          fontSize: 30,
+          fontWeight: FontWeight.bold,
+        ),
+        backgroundColor: Colors.white,
+        elevation: 0,
+        iconTheme: const IconThemeData(color: Colors.black),
+        // Badge
+        actions: [
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(Icons.shopping_cart_outlined),
+          ),
+        ],
+      ),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            Hero(
+              tag: widget.product.imageUrl,
+              child: CachedNetworkImage(
+                imageUrl: widget.product.imageUrl,
+                height: 300,
+                width: double.infinity,
+                fit: BoxFit.cover,
+                placeholder: (context, url) =>
+                    const CircularProgressIndicator(),
+                errorWidget: (context, url, error) => const Icon(Icons.error),
+              ),
+            ),
+            const SizedBox(height: 20),
+            Text(
+              widget.product.name,
+              style: const TextStyle(
+                fontSize: 30,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 20),
+            Text(
+              widget.product.description,
+              style: const TextStyle(
+                fontSize: 20,
+              ),
+            ),
+            const SizedBox(height: 20),
+            Text(
+              '\$${widget.product.price}',
+              style: const TextStyle(
+                fontSize: 30,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 20),
+            Material(
+              color: Colors.deepPurple,
+              borderRadius: BorderRadius.circular(10),
+              child: InkWell(
+                onTap: () {},
+                borderRadius: BorderRadius.circular(10),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 10,
+                  ),
+                  child: const Text(
+                    'Add to Cart',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                    ),
+                  ),
+                ),
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}
+```
+## 3. Workshop to get data from [REST API](https://dummyjson.com/docs/products)
+* List of products
+  * https://dummyjson.com/products
+* Product detail by id
+  * https://dummyjson.com/products/1
+
+## 4. Manage data with database
+* RDBMS with Sqlite
+  * https://pub.dev/packages/sqflite
+* Key-value database
+  * https://pub.dev/packages/hive
+* Firebase realtime database
+  * https://firebase.google.com/docs/database/flutter/start
+
+## 5. Localization (L10n)
