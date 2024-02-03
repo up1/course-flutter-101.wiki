@@ -435,6 +435,20 @@ CachedNetworkImage(
 )
 ```
 
+**Add pull-to-refresh**
+* Use RefreshIndicator
+```
+Expanded(
+  child: RefreshIndicator(
+    onRefresh: () async {
+      // Call your method to load products here
+      await loadProducts();
+    },
+    child: GridView.builder(),
+  ),
+),
+```
+
 
 ## 3. Workshop to get data from [REST API](https://dummyjson.com/docs/products)
 * List of products
