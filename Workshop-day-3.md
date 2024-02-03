@@ -464,5 +464,102 @@ Expanded(
 * Firebase realtime database
   * https://firebase.google.com/docs/database/flutter/start
 
+### 4.1 Design data model to store in database
+* Product_favorite
+  * product id
+  * isFav
+  * user id
+
+product_fav.dart
+```
+class Product {
+  final int productId;
+  final int isFav;
+  final int userId;
+
+  Product({required this.productId, required this.isFav, required this.userId});
+
+  Map<String, dynamic> toMap() {
+    return {
+      'productId': productId,
+      'isFav': isFav,
+      'userId': userId,
+    };
+  }
+
+  static Product fromMap(Map<String, dynamic> map) {
+    return Product(
+      productId: map['productId'],
+      isFav: map['isFav'],
+      userId: map['userId'],
+    );
+  }
+}
+```
+
+### 4.2 Create a DatabaseService class to handle database operations
+```
+import 'package:path/path.dart';
+import 'package:sqflite/sqflite.dart';
+
+class DatabaseService {
+  static Database? _database;
+
+  Future<Database> get database async {
+    if (_database != null) return _database!;
+    _database = await initDB();
+    return _database!;
+  }
+
+  initDB() async {
+    String path = join(await getDatabasesPath(), 'product_database.db');
+    return openDatabase(path, version: 1, onCreate: (Database db, int version) async {
+      await db.execute(
+        "CREATE TABLE products(productId INTEGER PRIMARY KEY, isFav INTEGER, userId INTEGER)",
+      );
+    });
+  }
+
+  Future<void> insertProduct(Product product) async {
+    final db = await database;
+    await db.insert('products', product.toMap(), conflictAlgorithm: ConflictAlgorithm.replace);
+  }
+
+  Future<List<Product>> getProducts() async {
+    final db = await database;
+    final List<Map<String, dynamic>> maps = await db.query('products');
+    return List.generate(maps.length, (i) => Product.fromMap(maps[i]));
+  }
+}
+```
+
+### 4.3 Create a ProductController class to manage state with GetX
+```
+import 'package:get/get.dart';
+
+class ProductController extends GetxController {
+  final DatabaseService _databaseService = DatabaseService();
+  final products = <Product>[].obs;
+
+  @override
+  void onInit() {
+    super.onInit();
+    fetchProducts();
+  }
+
+  void fetchProducts() async {
+    final productList = await _databaseService.getProducts();
+    if (productList != null) {
+      products.value = productList;
+    }
+  }
+
+  void addProduct(Product product) async {
+    await _databaseService.insertProduct(product);
+    fetchProducts();
+  }
+}
+```
+
 ## 5. Localization (L10n)
 * https://docs.flutter.dev/ui/accessibility-and-internationalization/internationalization
