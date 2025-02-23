@@ -39,3 +39,22 @@ Doctor summary (to see all details, run flutter doctor -v):
 
 ## Editor for develop
 * [VSCode](https://code.visualstudio.com/)
+
+## Try to create and run Flutter project
+
+Create project
+```
+// Simple
+$flutter create demo01
+
+// Specified platform
+$flutter create --platforms android demo_android
+$flutter create --platforms ios demo_ios
+```
+
+
+Run
+```
+$cd demo01
+$flutter run
+```
