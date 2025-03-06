@@ -793,4 +793,14 @@ class CartViewModel with ChangeNotifier {
 }
 ```
 
+## Step 11 :: Load product lists from network
+* REST APIs from DummyJSON
+  * https://dummyjson.com/products?limit=5
+
+**Install dependencies**
+* http
+* [dio](https://pub.dev/packages/dio)
+```
+$flutter pub add dio
+```
 
