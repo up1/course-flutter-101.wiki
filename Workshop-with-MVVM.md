@@ -27,11 +27,9 @@ $flutter pub add cached_network_image
 **File `product_screen.dart`**
 ```
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'package:demo02/view/screen/cart_screen.dart';
-import 'package:demo02/view/widget/cart_counter.dart';
-import 'package:demo02/view/widget/product_item.dart';
-import 'package:demo02/viewmodel/products_viewmodel.dart';
+import 'package:mycart/product/view/widget/cart_counter_widget.dart';
+import 'package:mycart/product/view/widget/product_item_widget.dart';
+import 'package:mycart/router.dart';
 
 class ProductScreen extends StatefulWidget {
   const ProductScreen({super.key});
@@ -41,9 +39,6 @@ class ProductScreen extends StatefulWidget {
 }
 
 class ProductScreenState extends State<ProductScreen> {
-  // Create list of widgets
-  final List<Widget> widgetOptions = const [ProductScreen(), CartScreen()];
-
   @override
   Widget build(BuildContext context) {
     var screenSize = MediaQuery.of(context).size;
@@ -55,10 +50,8 @@ class ProductScreenState extends State<ProductScreen> {
           InkWell(
             key: Key("cart"),
             onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => CartScreen()),
-              );
+              // Use app router to navigate to cart screen
+              AppRouter.generateRoute(RouteSettings(name: AppRouter.cartRoute));
             },
             child: Padding(
               padding: const EdgeInsets.only(
@@ -81,11 +74,9 @@ class ProductScreenState extends State<ProductScreen> {
                     top: 0,
                     left: 0,
                     right: 0,
-                    child: Consumer<ProductsViewModel>(
-                      builder:
-                          (context, value, child) =>
-                              CartCounter(count: value.count.toString()),
-                    ),
+                    child: CartCounter(
+                      count: "0",
+                    ), // Implement the CartCounter with state management
                   ),
                 ],
               ),
@@ -97,7 +88,7 @@ class ProductScreenState extends State<ProductScreen> {
           child: Icon(Icons.menu_rounded, color: Colors.blue, size: 25),
         ),
         title: Center(
-          child: Text("Demo of Products", style: TextStyle(color: Colors.blue)),
+          child: Text("Product Listing", style: TextStyle(color: Colors.blue)),
         ),
       ),
       body: SafeArea(
@@ -117,26 +108,6 @@ class ProductScreenState extends State<ProductScreen> {
             ),
           ),
         ),
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        items: const <BottomNavigationBarItem>[
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.shopping_cart),
-            label: 'Cart',
-          ),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
-        ],
-        currentIndex: 0,
-        selectedItemColor: Colors.blue,
-        onTap: (index) {
-          if (index == 1) {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => CartScreen()),
-            );
-          }
-        },
       ),
     );
   }
@@ -292,6 +263,19 @@ class CartCounter extends StatelessWidget {
       ),
     );
   }
+}
+
+```
+
+**File `product_model.dart`**
+```
+class Product {
+  final String name;
+  final String image;
+
+  Product({required this.name, required this.image});
+
+  Map<String, dynamic> toJson() => {"name": name, "image": image};
 }
 
 ```
