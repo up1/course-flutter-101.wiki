@@ -798,9 +798,10 @@ class CartViewModel with ChangeNotifier {
   * https://dummyjson.com/products?limit=5
 
 **Install dependencies**
-* http
+* [http](https://pub.dev/packages/http)
 * [dio](https://pub.dev/packages/dio)
 ```
+$flutter pub add http
 $flutter pub add dio
 ```
 
