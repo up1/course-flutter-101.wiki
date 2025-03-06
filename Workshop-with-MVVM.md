@@ -686,5 +686,111 @@ class CartScreenState extends State<CartScreen> {
 
 ```
 
+## Step 10 :: Save data of cart into shared preference (Persistence)
+* [Shared preference](https://pub.dev/packages/shared_preferences)
+* [Encrypt shared preference](https://pub.dev/packages/encrypt_shared_preferences)
+
+**Install dependencies**
+```
+$flutter pub add shared_preferences
+$flutter pub add encrypt_shared_preferences
+```
+
+**Create file `cart/service/cart_preferences.dart`**
+```
+import 'dart:convert';
+
+import 'package:mycart/product/model/product_model.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class CartPreferences {
+  // Save cart to shared preferences
+  Future<void> saveCart(List<Product> products) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    List<String> cartList = [];
+    for (var element in products) {
+      cartList.add(jsonEncode(element.toJson()));
+    }
+    await prefs.setStringList('cart', cartList);
+  }
+
+  // Clear cart from shared preferences
+  Future<void> clearCart() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.remove('cart');
+  }
+
+  // Load cart from shared preferences
+  Future<List<Product>> loadCart() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    List<String>? cartList = prefs.getStringList('cart');
+    return cartList
+            ?.map((item) => Product.fromJson(jsonDecode(item)))
+            .toList() ??
+        [];
+  }
+}
+```
+
+**Edit file `product_model.dart`**
+```
+class Product {
+  final String name;
+  final String image;
+
+  Product({required this.name, required this.image});
+
+  Map<String, dynamic> toJson() => {"name": name, "image": image};
+
+  static Product fromJson(Map<String, dynamic> json) {
+    return Product(name: json['name'], image: json['image']);
+  }
+}
+```
+
+**Try to save/load data from shared preference in ViewModel**
+
+```
+import 'package:flutter/widgets.dart';
+import 'package:mycart/cart/service/cart_preferences.dart';
+import 'package:mycart/product/model/product_model.dart';
+
+class CartViewModel with ChangeNotifier {
+  List<Product> lists = List<Product>.empty(growable: true);
+
+  CartViewModel() {
+    CartPreferences().loadCart().then((value) {
+      lists = value;
+      notifyListeners();
+    });
+  }
+
+  void add(String image, String name) {
+    lists.add(Product(image: image, name: name));
+    CartPreferences().saveCart(lists);
+    notifyListeners();
+  }
+
+  void del(int index) {
+    if (index >= 0 && index < lists.length) {
+      lists.removeAt(index);
+      CartPreferences().saveCart(lists);
+      notifyListeners();
+    }
+  }
+
+  void clear() {
+    lists.clear();
+    CartPreferences().clearCart();
+    notifyListeners();
+  }
+
+  int get count => lists.length;
+
+  Product get(int index) {
+    return lists[index];
+  }
+}
+```
 
 
