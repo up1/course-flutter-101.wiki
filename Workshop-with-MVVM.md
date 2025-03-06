@@ -321,7 +321,144 @@ class AppRouter {
 ```
 
 ## Step 4 :: Create cart screen
+* create folder `products`
+  * view => screen/cart_screen.dart
+  * view => widget/cart_item_widget.dart
 
+
+**File `cart_screen.dart`***
+```
+import 'package:flutter/material.dart';
+import 'package:mycart/cart/view/widget/cart_item_widget.dart';
+
+class CartScreen extends StatefulWidget {
+  const CartScreen({super.key});
+
+  @override
+  CartScreenState createState() => CartScreenState();
+}
+
+class CartScreenState extends State<CartScreen> {
+  @override
+  Widget build(BuildContext context) {
+    var screenSize = MediaQuery.of(context).size;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          key: Key("cart_title"),
+          "Cart",
+          style: TextStyle(color: Colors.blue),
+        ),
+        backgroundColor: Colors.white,
+      ),
+      body: SafeArea(
+        child: SizedBox(
+          height: screenSize.height,
+          width: double.infinity,
+          child: ListView.builder(
+            key: Key("cart_list"),
+            itemCount: 0,
+            itemBuilder: (context, index) {
+              return Dismissible(
+                key: UniqueKey(),
+                direction: DismissDirection.horizontal,
+                background: Container(
+                  color: const Color.fromARGB(255, 240, 238, 238),
+                ),
+                onDismissed: (direction) {
+                  // Delete item from cart
+                },
+                child: CartItem(
+                  screenSize: screenSize,
+                  image: "",
+                  itemName: "",
+                  del: () {
+                    // Delete item from cart
+                  },
+                ),
+              );
+            },
+            shrinkWrap: true,
+            physics: NeverScrollableScrollPhysics(),
+          ),
+        ),
+      ),
+    );
+  }
+}
+```
+
+**File `cart_item_widget.dart`***
+```
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+
+class CartItem extends StatelessWidget {
+  final Size screenSize;
+  final String image, itemName;
+  final Function del;
+
+  const CartItem({
+    super.key,
+    required this.screenSize,
+    required this.image,
+    required this.itemName,
+    required this.del,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: EdgeInsets.all(10),
+      height: screenSize.height * 0.15,
+      width: screenSize.width,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(15),
+        boxShadow: [
+          BoxShadow(
+            color:
+                HSLColor.fromColor(
+                  Colors.blue[200]!,
+                ).withLightness(0.3).toColor(),
+            offset: Offset(0, 0),
+            blurRadius: 3,
+            spreadRadius: 3,
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(15),
+            child: CachedNetworkImage(
+              height: screenSize.height * 0.13,
+              width: screenSize.width * 0.3,
+              fit: BoxFit.cover,
+              placeholder:
+                  (context, url) => Center(child: CircularProgressIndicator()),
+              imageUrl: image,
+            ),
+          ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.all(4.0),
+              child: Text(
+                itemName,
+                style: TextStyle(fontSize: 20),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+```
 
 
 
