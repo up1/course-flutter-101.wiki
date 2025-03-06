@@ -19,12 +19,12 @@ $flutter pub add cached_network_image
 
 ## Step 2 :: Feature 1 => List of products
 * create folder `products`
-  * view => screen/product_screen.dart
+  * view => screen/product_list_screen.dart
   * view => widget/product_item_widget.dart
   * view => widget/cart_counter_widget.dart
   * model => product.dart
 
-**File `product_screen.dart`**
+**File `product_list_screen.dart`**
 ```
 import 'package:flutter/material.dart';
 import 'package:mycart/product/view/widget/cart_counter_widget.dart';
@@ -51,7 +51,12 @@ class ProductScreenState extends State<ProductScreen> {
             key: Key("cart"),
             onTap: () {
               // Use app router to navigate to cart screen
-              AppRouter.generateRoute(RouteSettings(name: AppRouter.cartRoute));
+              Navigator.push(
+                context,
+                AppRouter.generateRoute(
+                  RouteSettings(name: AppRouter.cartRoute),
+                ),
+              );
             },
             child: Padding(
               padding: const EdgeInsets.only(
@@ -285,6 +290,7 @@ class Product {
 **File `router.dart`**
 ```
 import 'package:flutter/material.dart';
+import 'package:mycart/cart/view/screen/cart_screen.dart';
 import 'package:mycart/product/view/screen/product_list_screen.dart';
 
 class AppRouter {
@@ -299,13 +305,22 @@ class AppRouter {
       case productListingRoute:
         return MaterialPageRoute(builder: (_) => ProductScreen());
       case cartRoute:
-        return MaterialPageRoute(builder: (_) => ProductScreen());
+        return MaterialPageRoute(builder: (_) => CartScreen());
       default:
-        return MaterialPageRoute(builder: (_) => ProductScreen());
+        return MaterialPageRoute(
+          builder:
+              (_) => Scaffold(
+                body: Center(
+                  child: Text('No route defined for ${settings.name}'),
+                ),
+              ),
+        );
     }
   }
 }
 ```
+
+## Step 4 :: Create cart screen
 
 
 
