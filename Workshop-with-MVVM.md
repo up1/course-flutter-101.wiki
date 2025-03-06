@@ -460,6 +460,159 @@ class AppRouter {
 }
 ```
 
+## Step 5 :: Main app
+```
+import 'package:flutter/material.dart';
+import 'package:mycart/product/view/screen/product_list_screen.dart';
 
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  // This widget is the root of your application.
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Demo with MVVM',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSwatch().copyWith(
+          secondary: Colors.blueGrey[100],
+        ),
+        primaryColor: Colors.blue[200],
+        visualDensity: VisualDensity.adaptivePlatformDensity,
+      ),
+      home: ProductScreen(),
+    );
+  }
+}
+```
+
+## Step 6 :: State management with provider and change notifier
+* Manage products in cart
+  * Create CartViewModel
+    * addProduct (change)
+    * deleteProduct (change)
+
+**File `cart_viewmodel.dart`**
+```
+import 'package:flutter/widgets.dart';
+import 'package:mycart/product/model/product_model.dart';
+
+class CartViewModel with ChangeNotifier {
+  List<Product> lists = List<Product>.empty(growable: true);
+
+  void add(String image, String name) {
+    lists.add(Product(image: image, name: name));
+    notifyListeners();
+  }
+
+  void del(int index) {
+    if (index >= 0 && index < lists.length) {
+      lists.removeAt(index);
+      notifyListeners();
+    }
+  }
+
+  void clear() {
+    lists.clear();
+    notifyListeners();
+  }
+
+  int get count => lists.length;
+
+  Product get(int index) {
+    return lists[index];
+  }
+}
+```
+
+## Step 7 :: Initial provider in Main App
+```
+import 'package:flutter/material.dart';
+import 'package:mycart/cart/viewmodel/cart_viewmodel.dart';
+import 'package:mycart/product/view/screen/product_list_screen.dart';
+import 'package:provider/provider.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  // This widget is the root of your application.
+  @override
+  Widget build(BuildContext context) {
+    return MultiProvider(
+      providers: [ChangeNotifierProvider(create: (context) => CartViewModel())],
+      child: MaterialApp(
+        title: 'Demo with MVVM',
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSwatch().copyWith(
+            secondary: Colors.blueGrey[100],
+          ),
+          primaryColor: Colors.blue[200],
+          visualDensity: VisualDensity.adaptivePlatformDensity,
+        ),
+        home: ProductScreen(),
+      ),
+    );
+  }
+}
+
+```
+
+## Step 8 :: State change when added product to cart
+
+**File `product_item_widget.dart`**
+* Consumer when clicked ADD button
+```
+Consumer<CartViewModel>(
+            builder:
+                (context, value, child) => InkWell(
+                  key: Key("add"),
+                  onTap: () {
+                    value.add(image, itemName);
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.all(2.0),
+                    child: Container(
+                      height: screenSize.height * 0.03,
+                      width: screenSize.width * 0.15,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(15),
+                        color: Colors.blue,
+                      ),
+                      child: Center(
+                        child: Text(
+                          "ADD",
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+          )
+```
+
+**File `product_list_screen.dart`**
+* Consumer to display amount of products in cart
+
+```
+child: Consumer<CartViewModel>(
+  builder:
+      (context, value, child) =>
+          CartCounter(count: value.count.toString()),
+)
+```
 
 
